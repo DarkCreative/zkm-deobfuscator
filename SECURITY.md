@@ -10,7 +10,7 @@ Older releases do not receive backports.
 Please report suspected vulnerabilities **privately** rather than in a public
 issue:
 
-- Open a [private vulnerability report](https://github.com/DarkCreative1/zkm-deobfuscator/security/advisories/new)
+- Open a [private vulnerability report](https://github.com/DarkCreative/zkm-deobfuscator/security/advisories/new)
   (GitHub Security Advisories), or
 - contact the maintainer directly via the email listed on the GitHub profile.
 
