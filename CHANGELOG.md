@@ -149,9 +149,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   verification), self-contained runnable jar, bundled six-jar regression
   corpus (ZKM 13.0.0 and 27.0.0).
 
-[Unreleased]: https://github.com/DarkCreative1/zkm-deobfuscator/compare/v1.0.4...HEAD
-[1.0.4]: https://github.com/DarkCreative1/zkm-deobfuscator/compare/v1.0.3...v1.0.4
-[1.0.3]: https://github.com/DarkCreative1/zkm-deobfuscator/compare/v1.0.2...v1.0.3
-[1.0.2]: https://github.com/DarkCreative1/zkm-deobfuscator/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/DarkCreative1/zkm-deobfuscator/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/DarkCreative1/zkm-deobfuscator/releases/tag/v1.0.0
+[Unreleased]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/DarkCreative/zkm-deobfuscator/releases/tag/v1.0.0
