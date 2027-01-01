@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 
-group = 'io.github.DarkCreative1'
+group = 'io.github.DarkCreative'
 version = providers.gradleProperty('version').getOrElse('1.0.0')
 description = 'Static deobfuscator for Zelix KlassMaster protected jars'
 
@@ -213,7 +213,7 @@ tasks.register('sbom') {
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "zkm-deobfuscator-${project.version}",
-  "documentNamespace": "https://github.com/DarkCreative1/zkm-deobfuscator/sbom/${project.version}",
+  "documentNamespace": "https://github.com/DarkCreative/zkm-deobfuscator/sbom/${project.version}",
   "creationInfo": {
     "created": "${java.time.Instant.now().toString()}",
     "creators": [ "Tool: gradle-sbom-task" ]
@@ -224,7 +224,7 @@ tasks.register('sbom') {
       "SPDXID": "SPDXRef-Package-zkm-deobfuscator",
       "name": "zkm-deobfuscator",
       "versionInfo": "${project.version}",
-      "downloadLocation": "https://github.com/DarkCreative1/zkm-deobfuscator",
+      "downloadLocation": "https://github.com/DarkCreative/zkm-deobfuscator",
       "licenseConcluded": "MIT"
     },
 ${pkgJson}

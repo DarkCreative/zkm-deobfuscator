@@ -2,7 +2,7 @@
 
 [![Java](https://img.shields.io/badge/java-17%2B-ED8B00?logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
-[![CI](https://github.com/DarkCreative1/zkm-deobfuscator/actions/workflows/ci.yml/badge.svg)](https://github.com/DarkCreative1/zkm-deobfuscator/actions/workflows/ci.yml)
+[![CI](https://github.com/DarkCreative/zkm-deobfuscator/actions/workflows/ci.yml/badge.svg)](https://github.com/DarkCreative/zkm-deobfuscator/actions/workflows/ci.yml)
 
 A static deobfuscator for jars protected with **Zelix KlassMaster** (ZKM). It
 restores class, field and method names, decrypts string and integer constants,
@@ -40,7 +40,7 @@ Current version: **v1.0.4**
 ## Quick start
 
 Download the self-contained jar from the
-[releases page](https://github.com/DarkCreative1/zkm-deobfuscator/releases):
+[releases page](https://github.com/DarkCreative/zkm-deobfuscator/releases):
 
 ```bash
 java -jar zkm-deobfuscator-1.0.4-all.jar input.jar -o output.jar
