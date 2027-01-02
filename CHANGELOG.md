@@ -6,6 +6,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Static mode (the default) could write wrong strings, or produce a jar that
+  crashed, while reporting `verify: OK`. Encrypted strings and integers are now
+  read by emulating the input's own initializer and decryptor code instead of
+  guessing chunk boundaries and picking the most readable candidate.
+- A jar with unresolved reflective call sites is no longer renamed or stripped of
+  members, which broke those calls at run time. The count is reported as
+  `ref_unresolved` (also in `--json`).
+
 ### Changed
 
 - Release workflow now **fails** when `gradle.properties` disagrees with the
