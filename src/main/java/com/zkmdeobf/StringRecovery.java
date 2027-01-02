@@ -36,9 +36,10 @@ import java.util.*;
  * table length bounds the index. That turns the unknown seed into a set of at
  * most {@code table.length} candidates per site. Candidates are scored on the
  * whole group of sites that share one seed local, and a group is only rewritten
- * when exactly one candidate decrypts every site in it to printable text. A
+ * when every candidate that reads as printable text gives the same strings. A
  * wrong guess would corrupt the class, so ambiguity means "leave it alone and
- * report it", never "pick the best looking one".</p>
+ * report it", never "pick the best looking one". Readable text is still not
+ * proof, so strings recovered this way are counted as guessed.</p>
  */
 public final class StringRecovery {
     private StringRecovery() {}
@@ -63,7 +64,9 @@ public final class StringRecovery {
         int[] shuffle;
     }
 
-    public record Result(int patched, int groups, int unresolved, List<String> notes) {}
+    /** {@code guessed} counts the patched sites whose seed came from the search. */
+    public record Result(int patched, int guessed, int groups, int unresolved,
+                         List<String> notes) {}
 
     public static Result recover(ClassNode cn, ClassLoader dyn) {
         return recover(cn, dyn, null, null);
@@ -87,7 +90,7 @@ public final class StringRecovery {
             // and (IJ) shapes are already covered by the lookup-recovery passes.
             if (m.desc.equals("(III)Ljava/lang/String;")) decryptors.put(m.name + m.desc, m);
         }
-        if (decryptors.isEmpty()) return new Result(0, 0, 0, notes);
+        if (decryptors.isEmpty()) return new Result(0, 0, 0, 0, notes);
 
         // Which decryptors are actually called from inside this class?
         Map<String, List<Site>> perDecryptor = new LinkedHashMap<>();
@@ -109,9 +112,9 @@ public final class StringRecovery {
                         .add(new Site(m.name + m.desc, a0, a1, saltLocal, ev.start(), n));
             }
         }
-        if (perDecryptor.isEmpty()) return new Result(0, 0, 0, notes);
+        if (perDecryptor.isEmpty()) return new Result(0, 0, 0, 0, notes);
 
-        int patched = 0, groups = 0, unresolved = 0;
+        int patched = 0, guessed = 0, groups = 0, unresolved = 0;
         List<String> table = null;
         // The whole class is resolved before anything is rewritten, so a
         // contradiction found late still prevents every earlier patch.
@@ -163,7 +166,7 @@ public final class StringRecovery {
                 for (Site s : sites) {
                     String pl = decrypt(table, d, s.arg0(), s.arg1(), salt);
                     if (pl == null) { unresolved++; continue; }
-                    planned.add(new Object[]{s.method(), s, pl, salt, d});
+                    planned.add(new Object[]{s.method(), s, pl, salt, d, local > -2});
                 }
             }
         }
@@ -191,46 +194,47 @@ public final class StringRecovery {
                 if (Rewriter.patchCallSite(host, ((Site) p[1]).from(),
                         ((Site) p[1]).invoke(), (String) p[2])) {
                     patched++;
+                    if ((Boolean) p[5]) guessed++;
                 } else unresolved++;
             }
         } else {
             unresolved += planned.size();
             notes.addAll(bad);
         }
-        return new Result(patched, groups, unresolved, notes);
+        return new Result(patched, guessed, groups, unresolved, notes);
     }
 
     /**
      * Finds the salt shared by every site in {@code sites}.
      *
-     * @return a one-element array with the salt, or {@code null} when the
-     *         evidence is ambiguous
+     * <p>Readability is the only evidence available, so the answer is accepted
+     * only when every candidate that reads as text decrypts the sites to the
+     * same strings. A better score does not outrank a second reading.</p>
+     *
+     * @return a one-element array with the salt, or {@code null} when no
+     *         candidate or more than one reading exists
      */
-    private static int[] solveSalt(List<Site> sites, Decryptor d, List<String> table) {
+    static int[] solveSalt(List<Site> sites, Decryptor d, List<String> table) {
         int n = table.size();
         Site probe = sites.get(0);
-        double best = -1, second = -1;
-        int bestSalt = 0;
+        List<String> reading = null;
+        int found = 0;
         for (int i = 0; i < n; i++) {
             int base = (probe.arg0() ^ d.indexXor ^ i) & d.mask;
             for (int extra : extras(d.mask)) {
                 int salt = (base | extra) & 0xFFFF;
-                double sc = score(sites, d, table, salt);
-                if (sc < 0) continue;
-                if (sc > best) {
-                    second = best;
-                    best = sc;
-                    bestSalt = salt;
-                } else if (sc > second) {
-                    second = sc;
+                if (score(sites, d, table, salt) < MIN_SCORE) continue;
+                List<String> plain = new ArrayList<>(sites.size());
+                for (Site s : sites) plain.add(decrypt(table, d, s.arg0(), s.arg1(), salt));
+                if (reading == null) {
+                    reading = plain;
+                    found = salt;
+                } else if (!reading.equals(plain)) {
+                    return null;
                 }
             }
         }
-        if (best < MIN_SCORE) return null;
-        // A tie means two different seeds decrypt this group to something that
-        // looks like text. Refuse to choose.
-        if (second >= best - 1e-9) return null;
-        return new int[]{bestSalt};
+        return reading == null ? null : new int[]{found};
     }
 
     private static int[] extras(int mask) {

@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The search for an unknown string-decryptor seed no longer picks the
+  best-scoring candidate. If two candidates read as text but give different
+  strings, the sites stay encrypted.
+- Strings recovered through that search are reported as `str_guessed` (also in
+  `--json`).
+
 ## [1.0.5] - 2027-01-02
 
 ### Fixed

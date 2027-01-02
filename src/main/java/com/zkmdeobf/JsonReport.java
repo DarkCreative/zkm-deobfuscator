@@ -117,6 +117,7 @@ final class JsonReport {
         return new Obj()
                 .field("classes", s.classes())
                 .field("str_patched", s.strPatched())
+                .field("str_guessed", s.strGuessed())
                 .field("str_skipped", s.strSkipped())
                 .field("salted_groups", s.saltedGroups())
                 .field("int_patched", s.intPatched())

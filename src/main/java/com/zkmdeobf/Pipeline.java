@@ -11,7 +11,7 @@ public final class Pipeline {
                         List<String> intUnresolved, int handlersRemoved,
                         int flowFolded, int deadRemoved, int refInlined,
                         int paramCalls, int paramCallees, int renamed, int classes,
-                        int saltedGroups, int refUnresolved) {}
+                        int saltedGroups, int refUnresolved, int strGuessed) {}
     public record Result(Map<String, byte[]> jar, Stats stats, boolean verified, String verifyLog) {}
 
     /**
@@ -41,7 +41,7 @@ public final class Pipeline {
         } catch (Throwable t) {
             seeds = Map.of();
         }
-        int strP = 0, intP = 0, handR = 0, fold = 0, dead = 0, refIn = 0, strSaltedGroups = 0;
+        int strP = 0, intP = 0, handR = 0, fold = 0, dead = 0, refIn = 0, strSaltedGroups = 0, strGuessed = 0;
         List<String> strSkip = new ArrayList<>(), intUnres = new ArrayList<>();
         DynamicRecovery dyn = config.dynamicRecovery()
                 ? DynamicRecovery.create(java.nio.file.Path.of(input)) : null;
@@ -65,6 +65,7 @@ public final class Pipeline {
                             emulator.onlyEncryptedTable(cn));
                     strP += sr.patched();
                     strSaltedGroups += sr.groups();
+                    strGuessed += sr.guessed();
                     if (sr.unresolved() > 0) strSkip.addAll(sr.notes());
                 } catch (Throwable t) {
                     strSkip.add(cn.name + " string-recovery-error:" + t.getClass().getSimpleName());
@@ -482,7 +483,7 @@ public final class Pipeline {
                 Verifier.verifyClasses(out), Verifier.verifyReferences(out));
         return new Result(out, new Stats(strP, strSkip, intP, intUnres, handR, fold, dead,
                 refIn, paramCalls, paramCallees, renamed, classes.size(), strSaltedGroups,
-                refUnresolved),
+                refUnresolved, strGuessed),
                 v.ok(), v.log());
     }
 
