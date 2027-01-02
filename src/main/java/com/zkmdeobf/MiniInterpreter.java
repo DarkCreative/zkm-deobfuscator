@@ -843,6 +843,10 @@ public final class MiniInterpreter {
     }
 
     private static Object staticFinalConst(Ctx ctx, String owner, String name) {
+        if (name.equals("TYPE")) {
+            Class<?> primitive = primitiveType(owner);
+            if (primitive != null) return primitive;
+        }
         ClassNode cn = ctx.classes.get(owner + ".class");
         if (cn == null) return null;
         for (var f : cn.fields) {
@@ -852,6 +856,22 @@ public final class MiniInterpreter {
             }
         }
         return null;
+    }
+
+    /** {@code Integer.TYPE} and friends, or {@code null} for other owners. */
+    private static Class<?> primitiveType(String owner) {
+        return switch (owner) {
+            case "java/lang/Boolean" -> boolean.class;
+            case "java/lang/Byte" -> byte.class;
+            case "java/lang/Character" -> char.class;
+            case "java/lang/Short" -> short.class;
+            case "java/lang/Integer" -> int.class;
+            case "java/lang/Long" -> long.class;
+            case "java/lang/Float" -> float.class;
+            case "java/lang/Double" -> double.class;
+            case "java/lang/Void" -> void.class;
+            default -> null;
+        };
     }
 
     private static Object ensureClinit(Ctx ctx, String owner) {

@@ -16,6 +16,13 @@ Honest boundaries of the tool as of the current development state.
   resolvable by executing the decryptor. With the safe default (static), such
   sites appear in `str_skipped`. This is the intended trade-off; use `--dyn`
   only on jars you trust.
+- **Static mode emulates, it does not guess.** Decrypted values come from running
+  the input's initializer and decryptor code in a restricted interpreter. Code it
+  cannot follow is left encrypted (`str_skipped`).
+- **Reflective reference resolvers** that cannot be resolved (`ref_unresolved`)
+  turn off renaming, signature restoration and member removal for the whole jar,
+  including names from `--map`, because the resolver looks members up by their
+  original names at run time.
 - **`static final` constants inlined and deleted by ZKM** are not always
   recoverable.
 - **Only Zelix KlassMaster is targeted.** Other obfuscators are out of scope.

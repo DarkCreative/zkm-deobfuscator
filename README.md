@@ -32,11 +32,6 @@ aaload
 invokestatic  Method a/a/b.a:(Ljava/lang/String;)Ljava/lang/String;
 ```
 
-> **Known issue:** in the default static mode, some inputs (including several bundled
-> corpus sets) produce a jar that passes verification but prints wrong strings or crashes.
-> Compare the output against the original behaviour before relying on it. `--dyn` gave
-> correct results on those sets, but it executes input code; read the safety model first.
-
 ---
 
 ## Safety model (read this first)
@@ -117,6 +112,7 @@ Counters printed after a run (all count repaired sites; nothing is guessed):
 - `flow_folded` — opaque predicates and constant branches folded
 - `dead_removed` — dead stores, unreachable code and ZKM-generated members removed
 - `ref_inlined` — ZKM resolver calls inlined
+- `ref_unresolved` — resolver call sites left in place. Renaming, signature restoration and member removal are then skipped, so the jar keeps working
 - `param_calls` / `param_callees` — packed call arguments / callee signatures restored
 - `renamed` — members renamed
 
@@ -183,6 +179,12 @@ are not continuously tested.
 | `demo1-zkm13` | 13.0.0 | yes | 2/2 | 2/2 | 2/2 |
 | `demo2-zkm13` | 13.0.0 | yes | 2/2 | 4/4 | 20/20 |
 | `demo3-zkm13` | 13.0.0 | yes | 9/9 | 20/20 | 46/46 |
+
+The table shows `--dyn` runs. In the default static mode the output also behaves
+like the original on all six sets, with one difference: on `demo2-zkm27` the
+reference resolver cannot be followed statically, so names stay obfuscated
+(run it as `a.a.a`). The test suite runs every set in both modes and compares
+the program output.
 
 These numbers cover the bundled first-party corpus only; they are not a claim
 about arbitrary third-party jars.

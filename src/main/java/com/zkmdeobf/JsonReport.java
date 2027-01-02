@@ -121,6 +121,7 @@ final class JsonReport {
                 .field("salted_groups", s.saltedGroups())
                 .field("int_patched", s.intPatched())
                 .field("int_unresolved", s.intUnresolved())
+                .field("ref_unresolved", s.refUnresolved())
                 .field("handlers_removed", s.handlersRemoved())
                 .field("flow_folded", s.flowFolded())
                 .field("dead_removed", s.deadRemoved())

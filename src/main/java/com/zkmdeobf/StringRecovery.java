@@ -66,7 +66,7 @@ public final class StringRecovery {
     public record Result(int patched, int groups, int unresolved, List<String> notes) {}
 
     public static Result recover(ClassNode cn, ClassLoader dyn) {
-        return recover(cn, dyn, null);
+        return recover(cn, dyn, null, null);
     }
 
     /**
@@ -74,9 +74,12 @@ public final class StringRecovery {
      *                    keyed by {@code methodName + methodDesc}, or
      *                    {@code null}. When the salt local is known the seed
      *                    search is skipped entirely. See {@link SeedResolver}.
+     * @param emulated    the encrypted table as produced by emulating
+     *                    {@code <clinit>}, or {@code null}; used without {@code dyn}
      */
     public static Result recover(ClassNode cn, ClassLoader dyn,
-                                 Map<String, Map<Integer, Object>> methodSeeds) {
+                                 Map<String, Map<Integer, Object>> methodSeeds,
+                                 List<String> emulated) {
         List<String> notes = new ArrayList<>();
         Map<String, MethodNode> decryptors = new LinkedHashMap<>();
         for (MethodNode m : cn.methods) {
@@ -121,7 +124,7 @@ public final class StringRecovery {
                 notes.add(cn.name + "::" + dm.name + dm.desc + " desifre-formulu-taninmadi");
                 continue;
             }
-            if (table == null) table = table(cn, dyn);
+            if (table == null) table = table(cn, dyn, emulated);
             if (table == null || table.isEmpty()) {
                 unresolved += e.getValue().size();
                 notes.add(cn.name + "::" + dm.name + dm.desc + " string-tablosu-yok");
@@ -371,11 +374,10 @@ public final class StringRecovery {
     // ------------------------------------------------------------------ table
 
     /**
-     * The encrypted {@code String[]} table. The runtime value is preferred
-     * because it is exactly what the decryptor reads; the static path is a
-     * fallback for {@code --no-dyn} runs.
+     * The encrypted {@code String[]} table: the runtime value under
+     * {@code --dyn}, otherwise the emulated one.
      */
-    static List<String> table(ClassNode cn, ClassLoader dyn) {
+    static List<String> table(ClassNode cn, ClassLoader dyn, List<String> emulated) {
         if (dyn != null) {
             try {
                 Class<?> c = Class.forName(cn.name.replace('/', '.'), true, dyn);
@@ -386,13 +388,9 @@ public final class StringRecovery {
                     if (a != null && a.length > 0 && a[0] != null) return Arrays.asList(a);
                 }
             } catch (Throwable ignored) {
-                // fall through to the static extraction
+                // fall through to the emulated table
             }
         }
-        List<String> t = StringDecryptor.recoverFieldTable(cn);
-        if (t != null && !t.isEmpty()) return t;
-        TableExtractor.Tables te = TableExtractor.extract(cn);
-        if (te != null && !te.strings().isEmpty()) return te.strings();
-        return null;
+        return emulated;
     }
 }

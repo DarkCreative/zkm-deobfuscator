@@ -197,6 +197,10 @@ public final class Main {
         if (s.saltedGroups() > 0) System.out.println("  salted_groups=" + s.saltedGroups());
         if (!s.strSkipped().isEmpty()) System.out.println("  str_skipped=" + s.strSkipped().size());
         if (!s.intUnresolved().isEmpty()) System.out.println("  int_unresolved=" + s.intUnresolved().size());
+        if (s.refUnresolved() > 0) {
+            System.out.println("  ref_unresolved=" + s.refUnresolved()
+                    + " (renaming and member removal skipped to keep the jar working)");
+        }
 
         if (cli.output() == null) {
             System.out.println("verify: " + (r.verified() ? "OK" : "FAIL") + " " + r.verifyLog());
@@ -388,6 +392,8 @@ public final class Main {
             + "    flow_folded      opaque predicates and constant branches folded" + nl
             + "    dead_removed     dead stores and unreachable code" + nl
             + "    ref_inlined      ZKM reference indirection call sites resolved" + nl
+            + "    ref_unresolved   reference call sites left in place. Renaming and" + nl
+            + "                     member removal are then skipped" + nl
             + "    param_calls      obfuscated call arguments unpacked at the caller" + nl
             + "    param_callees    obfuscated parameters unpacked in the callee" + nl
             + "    renamed          members renamed" + nl
