@@ -9,7 +9,7 @@ Turns a jar protected with **Zelix KlassMaster** (ZKM) back into readable,
 runnable bytecode. By default it only analyses the jar: none of its code is
 loaded or executed.
 
-Current version: **v1.0.5**
+Current version: **v1.0.6**
 
 [Quick start](#quick-start) ·
 [Options](#options) ·
@@ -61,20 +61,20 @@ You need JDK 17 or newer. Download the `-all.jar` from the
 it has no other dependencies.
 
 ```bash
-java -jar zkm-deobfuscator-1.0.5-all.jar input.jar -o output.jar
+java -jar zkm-deobfuscator-1.0.6-all.jar input.jar -o output.jar
 ```
 
 If you have the changelog ZKM wrote when it obfuscated the jar, pass it to get
 the exact original names back:
 
 ```bash
-java -jar zkm-deobfuscator-1.0.5-all.jar input.jar -o output.jar --map changelog.txt
+java -jar zkm-deobfuscator-1.0.6-all.jar input.jar -o output.jar --map changelog.txt
 ```
 
 To try it on the bundled sample, from a clone of this repository:
 
 ```bash
-java -jar zkm-deobfuscator-1.0.5-all.jar corpus/jars/demo1-zkm27/obf.jar \
+java -jar zkm-deobfuscator-1.0.6-all.jar corpus/jars/demo1-zkm27/obf.jar \
     -o out.jar --map corpus/changelogs/demo1-zkm27.txt
 java -cp out.jar com.demo.Main
 ```
@@ -191,7 +191,7 @@ The module map is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```bash
 ./gradlew build    # compile, run all tests, build jars
-./gradlew fatJar   # build/libs/zkm-deobfuscator-1.0.5-all.jar
+./gradlew fatJar   # build/libs/zkm-deobfuscator-1.0.6-all.jar
 ```
 
 ASM and JUnit are vendored under `lib/`. The Gradle wrapper downloads Gradle
