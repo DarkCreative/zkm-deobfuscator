@@ -15,7 +15,8 @@ Main (CLI: args, help, exit codes, output, --run)
        -> ConstEval          call-site argument folding
        -> StringRecovery     salted (III) string decryptors
        -> StringDecryptor    lookup / DES / field-table string sites
-       -> TableExtractor     decrypt tables from <clinit> (static + emulated)
+       -> StaticEmulator     decrypted values by emulating the input's code
+       -> TableExtractor     decrypt tables from <clinit>
        -> IntRecovery        (IJ)I/J value recovery
        -> LookupRecovery     integer lookup tables
        -> ReferenceResolver  resolver-class / invokedynamic inlining
@@ -71,10 +72,9 @@ jar).
 
 ## Concurrency
 
-Runs are single-threaded. `Pipeline` keeps two static caches
-(`staticTableCache`, cleared per run) left over from earlier versions; making
-them per-run context state is on the roadmap. The CLI is not reentrant within
-one JVM; use separate processes for concurrent runs.
+Runs are single-threaded. A few static debug fields remain in
+`MiniInterpreter` and `FlowSimplifier`, so use separate processes for
+concurrent runs.
 
 ## Error handling
 

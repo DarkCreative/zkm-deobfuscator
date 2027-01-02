@@ -12,8 +12,8 @@ Honest boundaries of the tool as of the current development state.
   time), the integer constants behind it cannot be recovered statically. These
   sites are counted in `int_unresolved` — a non-zero count is an honest signal
   that the jar is not fully clean, not a silent skip.
-- **Static-only mode recovers less than `--dyn`.** Some string sites are only
-  resolvable by executing the decryptor. With the safe default (static), such
+- **Static-only mode recovers less than `--dyn`.** Some sites are only
+  resolvable by executing the code. With the safe default (static), such
   sites appear in `str_skipped`. This is the intended trade-off; use `--dyn`
   only on jars you trust.
 - **Static mode emulates, it does not guess.** Decrypted values come from running
@@ -87,8 +87,8 @@ and only then moves it over the target:
 
 - `AllTests` is still a monolithic class (wrapped by `RegressionCorpusTest`);
   splitting it into focused suites is on the roadmap.
-- `Pipeline` retains static per-run caches; per-run context objects are
-  planned.
+- A few static debug fields remain in `MiniInterpreter` and `FlowSimplifier`,
+  so concurrent runs in one JVM are not supported.
 - Some recovery passes still swallow exceptions silently as best-effort
   fallbacks; making them countable is planned.
 - Large classes `MiniInterpreter` (~1900 lines), `Rewriter` (~1900) and

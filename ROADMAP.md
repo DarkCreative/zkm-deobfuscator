@@ -1,60 +1,40 @@
 # Roadmap
 
-This roadmap is a planning document, not a promise. Items move as maintainer
-capacity and user reports dictate. Version numbers are indicative.
+A planning document, not a promise. Priorities follow maintainer capacity and
+user reports. Released changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-## Near term (next release, suggested v1.1.0)
+## Next
 
-The changes listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md):
-safe-by-default static analysis, atomic verified output, JUnit 5 integration,
-hardened archive parsing, JSON reporting, CI/release hardening, and the
-documentation set. Release checklist: [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
+- **Stop guessing salted seeds.** For `(III)` string decryptors with an unknown
+  seed, `StringRecovery` still scores candidates and takes the most readable
+  one. Derive the seed, or leave the site encrypted.
+- **Follow reflective reference resolvers statically.** This is why
+  `demo2-zkm27` keeps its obfuscated names without `--dyn`.
+- **A `--strict` mode** that exits non-zero when any site is left unresolved.
+- **English diagnostics.** Some recovery notes are still in Turkish.
 
-## Short term
+## Later
 
-- **Organize `AllTests` into coherent JUnit suites.** The 314-assertion corpus
-  suite still runs as one monolithic class (wrapped by
-  `RegressionCorpusTest`). Split it by concern (crypto, string recovery, flow
-  simplification, renaming, end-to-end) without losing a single assertion.
-- **Reduce global mutable state further.** `Pipeline` still keeps static
-  per-run caches (`staticTableCache`); move them into a per-run context object
-  passed through the passes, and make concurrent runs safe.
-- **Replace remaining silent exception swallowing** in recovery passes with
-  counted, reported diagnostics (some `catch (Throwable) -> null` fallbacks
-  are intentional best-effort behavior; they should at least be countable).
-- **Performance:** continue profiling with JFR on larger real-world inputs;
-  the known remaining hot spots are documented in `docs/BENCHMARKS.md`.
+- **Remove the leftover guess-based recovery code** (`LookupRecovery` layout
+  search, `TableExtractor` chunk splitting) once nothing but old tests uses it.
+- **Split `AllTests`** into focused JUnit suites without losing assertions.
+- **Count swallowed failures** in recovery passes and report them.
+- **Reduce global mutable state** (debug fields in `MiniInterpreter`,
+  `FlowSimplifier`) so runs can be concurrent.
+- **Propagate seeds that enter from outside the jar**, the main source of
+  `int_unresolved`.
+- **Better names without a changelog**, keeping ambiguous members unnamed.
+- **More ZKM versions** in the sample set, as they are legitimately available.
 
-## Medium term
+## Ideas
 
-- **Whole-program seed propagation for externally-threaded keys.** The
-  largest known recovery gap: integer sites whose ZKM key arrives through a
-  parameter from outside the jar stay opaque (`int_unresolved`). Recovering
-  them needs interprocedural seed propagation across the call graph boundary.
-- **Changelog-free name recovery improvements.** `SemanticRenamer` recovers
-  some names from usage patterns; extend the evidence base (call-site
-  naming, string constants, override hierarchies) while keeping the
-  "never guess" rule.
-- **Additional ZKM versions.** The corpus covers 13.0.0 and 27.0.0. Add
-  fixtures for other versions as they are legitimately available.
-- **Decompiler-integrated verification.** Optional cross-check of output
-  against a real decompiler's reading to catch semantic drift the bytecode
-  verifier cannot see.
+- Cross-check output with a decompiler to catch behaviour drift.
+- Plugin API for custom recovery passes.
+- Streaming processing for very large jars.
+- Reproducible-build check in CI.
 
-## Long term / open questions
+## Good first contributions
 
-- Plugin API for custom recovery passes (currently all passes are built in).
-- Incremental processing for very large jars (streaming archive reads instead
-  of whole-jar maps).
-- Reproducible-build verification in CI (build twice, compare SHA-256) as a
-  permanent gate rather than a manual check.
-
-## Maintenance tasks (good first contributions)
-
-- Translate remaining Turkish identifiers/comments in test assertion messages
-  to English (user-facing diagnostics are already translated).
-- Add more synthetic malformed-input fixtures to `ArchiveValidationTest`.
-- Improve JavaDoc coverage on the older passes (`MiniInterpreter`,
-  `Rewriter`, `FlowSimplifier` are the least documented large classes).
-- Keep `lib/SHA256SUMS` and action pins current (Dependabot helps with the
-  latter).
+- Translate the remaining Turkish test messages and diagnostics.
+- Add malformed-input fixtures to `ArchiveValidationTest`.
+- Document `MiniInterpreter`, `Rewriter` and `FlowSimplifier`.

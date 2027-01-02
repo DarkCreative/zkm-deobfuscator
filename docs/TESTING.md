@@ -10,9 +10,9 @@
                           # the first run needs network to fetch the agent
 ```
 
-Plain builds are fully offline: JUnit and ASM are vendored under `lib/`.
-Only the optional JaCoCo agent is resolved from Maven Central (and cached by
-Gradle afterwards).
+JUnit and ASM are vendored under `lib/`. The Gradle wrapper downloads Gradle on
+first use, and the optional JaCoCo agent comes from Maven Central; both are
+cached afterwards.
 
 ## What runs
 
@@ -27,6 +27,7 @@ Gradle afterwards).
 | `AtomicOutputTest` | atomic write creates/replaces cleanly; failed writes leave the target untouched and no temp files |
 | `TimeoutTest` | `--run` timeout exits nonzero within the bound; `--run` failure exits nonzero; success exits zero |
 | `JsonReportTest` | report contents on success and failure; balanced-JSON structural check |
+| `SemanticEquivalenceTest` | deobfuscates every corpus set in static and `--dyn` mode, runs the result and compares its output with the original's |
 | `ConfigTest` | defaults, withers, legacy property bridge |
 
 All fixtures are synthetic (built with ASM inside the test, in `@TempDir`
