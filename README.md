@@ -14,6 +14,31 @@ Current version: **v1.0.4**
 
 ---
 
+## Before and after
+
+The bundled `demo1-zkm27` sample, deobfuscated with its ZKM changelog (`--map`):
+
+| | Obfuscated | Deobfuscated |
+|---|---|---|
+| Classes | `a.a.a`, `a.a.b` | `com.demo.Main`, `com.demo.Worker` |
+| Strings | loaded from an encrypted array through a decrypt call | restored constants |
+
+Call site in the obfuscated `main` (`javap -c`):
+
+```text
+getstatic     Field a:[Ljava/lang/String;
+iconst_0
+aaload
+invokestatic  Method a/a/b.a:(Ljava/lang/String;)Ljava/lang/String;
+```
+
+> **Known issue:** in the default static mode, some inputs (including several bundled
+> corpus sets) produce a jar that passes verification but prints wrong strings or crashes.
+> Compare the output against the original behaviour before relying on it. `--dyn` gave
+> correct results on those sets, but it executes input code; read the safety model first.
+
+---
+
 ## Safety model (read this first)
 
 - **Static analysis is the default.** No code from the input jar is loaded or
