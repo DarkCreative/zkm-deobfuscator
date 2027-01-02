@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.5] - 2027-01-02
+
 ### Fixed
 
 - Static mode (the default) could write wrong strings, or produce a jar that
@@ -32,8 +34,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Documented the atomic-write fallback (plain move when the filesystem
   rejects `ATOMIC_MOVE`) and the remaining execution limits of `--dyn`/`--run`
   (no sandbox, direct-child-only timeout kill, capture cap vs. child lifetime).
-
-(no other changes yet)
 
 ## [1.0.4] - 2026-12-19
 
@@ -159,7 +159,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   verification), self-contained runnable jar, bundled six-jar regression
   corpus (ZKM 13.0.0 and 27.0.0).
 
-[Unreleased]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/DarkCreative/zkm-deobfuscator/compare/v1.0.1...v1.0.2
