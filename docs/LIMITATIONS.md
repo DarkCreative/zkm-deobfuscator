@@ -19,6 +19,9 @@ Honest boundaries of the tool as of the current development state.
 - **Static mode emulates, it does not guess.** Decrypted values come from running
   the input's initializer and decryptor code in a restricted interpreter. Code it
   cannot follow is left encrypted (`str_skipped`).
+- **Some seeds are searched, not derived.** For salted string decryptors with
+  an unknown seed, a group is rewritten only when every readable candidate gives
+  the same strings, and is counted as `str_guessed`. Readable is not proven.
 - **Reflective reference resolvers** that cannot be resolved (`ref_unresolved`)
   turn off renaming, signature restoration and member removal for the whole jar,
   including names from `--map`, because the resolver looks members up by their

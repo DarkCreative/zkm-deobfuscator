@@ -197,6 +197,10 @@ public final class Main {
         if (s.saltedGroups() > 0) System.out.println("  salted_groups=" + s.saltedGroups());
         if (!s.strSkipped().isEmpty()) System.out.println("  str_skipped=" + s.strSkipped().size());
         if (!s.intUnresolved().isEmpty()) System.out.println("  int_unresolved=" + s.intUnresolved().size());
+        if (s.strGuessed() > 0) {
+            System.out.println("  str_guessed=" + s.strGuessed()
+                    + " (seed chosen because only it gave readable text; check these strings)");
+        }
         if (s.refUnresolved() > 0) {
             System.out.println("  ref_unresolved=" + s.refUnresolved()
                     + " (renaming and member removal skipped to keep the jar working)");
@@ -375,9 +379,12 @@ public final class Main {
             + nl
             + "REPORTING" + nl
             + "  After each run the tool prints what it changed. Every counter counts" + nl
-            + "  sites that were repaired. Nothing is guessed:" + nl
+            + "  sites that were repaired; str_guessed marks the ones that rest" + nl
+            + "  on readability rather than proof:" + nl
             + nl
             + "    str_patched      encrypted string literals restored" + nl
+            + "    str_guessed      restored strings (part of str_patched) whose" + nl
+            + "                     seed was searched for; check them" + nl
             + "    salted_groups    ZKM seed values recovered for salted string" + nl
             + "                     decryptors (printed only when non-zero)" + nl
             + "    str_skipped      sites left untouched because the pattern was not" + nl

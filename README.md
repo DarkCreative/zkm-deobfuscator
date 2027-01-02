@@ -122,6 +122,7 @@ you trust the jar.
 | Counter | Meaning |
 | --- | --- |
 | `str_patched`, `int_patched` | Constants restored |
+| `str_guessed` | Part of `str_patched`: the decryptor seed was unknown and only one reading looked like text. Check these |
 | `str_skipped`, `int_unresolved` | Sites left encrypted |
 | `ref_unresolved` | Reference calls left in place. Renaming, signature restoration and member removal are then skipped so that the jar keeps working |
 | `salted_groups` | Seeds recovered for salted string decryptors |

@@ -5,9 +5,9 @@ user reports. Released changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Next
 
-- **Stop guessing salted seeds.** For `(III)` string decryptors with an unknown
-  seed, `StringRecovery` still scores candidates and takes the most readable
-  one. Derive the seed, or leave the site encrypted.
+- **Derive salted seeds.** For `(III)` string decryptors with an unknown seed,
+  `StringRecovery` still relies on readability (`str_guessed`). Computing the
+  seed from the code would remove the guess.
 - **Follow reflective reference resolvers statically.** This is why
   `demo2-zkm27` keeps its obfuscated names without `--dyn`.
 - **A `--strict` mode** that exits non-zero when any site is left unresolved.
